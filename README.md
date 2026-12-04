@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/akaka63/room-layout/actions/workflows/ci.yml/badge.svg)](https://github.com/akaka63/room-layout/actions/workflows/ci.yml)
 
+**デモ：** https://akaka63.github.io/room-layout/
+
 家具を動かす前に、収まりや通路の幅を平面図で確認するためのアプリです。
 インストール・ログイン不要で、PC・スマートフォンのブラウザで動きます。
 
