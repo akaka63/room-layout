@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋の家具配置シミュレーター</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="app-header"><h1>部屋の家具配置シミュレーター</h1></header>
+<main class="grid-side">
+  <section>
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px">
+        <div class="row">
+          <button id="measureBtn">📏 通路幅を測る</button>
+          <button id="clearMeasure" class="small" hidden>計測線を消す</button>
+        </div>
+        <div class="row small muted">
+          <label style="margin:0" for="snap">移動単位</label>
+          <select id="snap" style="width:auto"><option value="1">1cm</option><option value="5" selected>5cm</option><option value="10">10cm</option></select>
+        </div>
+      </div>
+      <div id="status"></div>
+      <div class="plan-wrap"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--ng)"></i>重なり・はみ出し</span>
+        <span><i style="background:var(--dim)"></i>選択中の家具から壁・家具までの距離</span>
+        <span>ドラッグで移動／<b>R</b>で回転／矢印キーで微調整／Deleteで削除</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>家具一覧</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>名前</th><th>幅×奥行き</th><th>位置 (X, Y)</th><th>向き</th><th>状態</th></tr></thead>
+        <tbody id="furnList"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>部屋の寸法（cm）</h2>
+      <div class="fields-2">
+        <div><label for="roomW">横（幅）</label><input type="number" id="roomW" value="360" min="50" step="10"></div>
+        <div><label for="roomD">縦（奥行き）</label><input type="number" id="roomD" value="270" min="50" step="10"></div>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label for="aisle">必要な通路幅（これ未満を警告）</label>
+        <input type="number" id="aisle" value="60" min="0" step="5">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>家具を追加</h2>
+      <div class="presets" id="presets"></div>
+      <details style="margin-top:10px">
+        <summary class="small">寸法を指定して追加</summary>
+        <div class="field" style="margin-top:8px"><label for="cName">名前</label><input type="text" id="cName" value="家具"></div>
+        <div class="fields-2">
+          <div><label for="cW">幅</label><input type="number" id="cW" value="90" min="1"></div>
+          <div><label for="cD">奥行き</label><input type="number" id="cD" value="45" min="1"></div>
+        </div>
+        <button id="addCustom" class="primary" style="margin-top:8px">追加</button>
+      </details>
+    </div>
+
+    <div class="card" id="propCard" hidden>
+      <h2>選択中の家具</h2>
+      <div class="field"><label for="pName">名前</label><input type="text" id="pName"></div>
+      <div class="fields-2">
+        <div><label for="pW">幅（cm）</label><input type="number" id="pW" min="1"></div>
+        <div><label for="pD">奥行き（cm）</label><input type="number" id="pD" min="1"></div>
+        <div><label for="pX">X（左壁から）</label><input type="number" id="pX"></div>
+        <div><label for="pY">Y（上壁から）</label><input type="number" id="pY"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="rotate">↻ 90°回転</button>
+        <button id="dup">複製</button>
+        <button id="del" class="danger">削除</button>
+      </div>
+      <div id="clearance" class="small" style="margin-top:10px"></div>
+    </div>
+  </aside>
+</main>
+<p class="memory-note">配置はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
