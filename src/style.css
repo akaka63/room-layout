@@ -16,3 +16,14 @@ main { max-width: 1280px; }
 .fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 #furnList tr { cursor: pointer; }
 #furnList tr.sel td { background: var(--surface-2); }
+
+:root[data-theme="light"] { color-scheme: light; --bg: #edf4ee; --surface: #fbfefa; --surface-2: #e6efe7; --text: #24372a; --muted: #506457; --border: #cbdacf; --accent: #376d4e; --accent-text: #fff; --radius: 13px; }
+header.app-header { position: relative; display:flex; justify-content:space-between; align-items:center; max-width:1170px; margin:18px auto 0; padding:20px clamp(15px,3vw,32px); border:1px solid var(--border); border-radius:15px; background: linear-gradient(120deg,var(--surface),var(--surface-2)); box-shadow:var(--shadow); }
+header.app-header h1 { font-size:clamp(1.3rem,3vw,2rem); line-height:1.22; letter-spacing:-.03em; }
+header.app-header p { margin:6px 0 0; color:var(--muted); font-size:.9rem; }
+header.app-header a { color:var(--text); border:1px solid var(--border); padding:6px 10px; border-radius:9px; text-decoration:none; font-size:.85rem; }
+.card { min-width:0; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:1201px){header.app-header{margin-inline:16px}}
+@media(max-width:520px){header.app-header{align-items:start;margin-top:12px}main{padding-top:12px}header.app-header p{font-size:.83rem}}
+main{max-width:1250px}.plan-wrap{border:1px solid var(--border);border-radius:12px;background:#e8f3ea}.grid-side{grid-template-columns:minmax(0,1fr) minmax(270px,.53fr)}@media(max-width:820px){.grid-side{grid-template-columns:1fr}}

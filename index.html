@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<header class="app-header"><h1>部屋の家具配置シミュレーター</h1></header>
+<header class="app-header"><div><h1>部屋の家具配置シミュレーター</h1><p>平面図で家具の収まりと通路幅を確認し、図面を保存できます。</p></div><a href="https://github.com/akaka63/room-layout">GitHub</a></header>
 <main class="grid-side">
   <section>
     <div class="card">
@@ -17,6 +17,7 @@
         <div class="row">
           <button id="measureBtn">📏 通路幅を測る</button>
           <button id="clearMeasure" class="small" hidden>計測線を消す</button>
+        <button id="exportPlan" class="small">図面をSVGで保存</button>
         </div>
         <div class="row small muted">
           <label style="margin:0" for="snap">移動単位</label>

@@ -332,3 +332,16 @@ Object.assign(addItem('デスク', 120, 60), { x: 240, y: 0 });
 Object.assign(addItem('本棚', 80, 30), { x: 280, y: 240 });
 selectedId = items[1].id;
 render();
+
+$('exportPlan').onclick = () => {
+  const drawing = svg.cloneNode(true) as SVGSVGElement;
+  const colors = getComputedStyle(svg);
+  for (const name of ['--room', '--grid', '--wall', '--text', '--muted', '--ng', '--ok']) {
+    drawing.style.setProperty(name, colors.getPropertyValue(name).trim());
+  }
+  drawing.style.fontFamily = 'system-ui, sans-serif';
+  const xml = new XMLSerializer().serializeToString(drawing);
+  const href = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }));
+  Object.assign(document.createElement('a'), { href, download: 'room-plan.svg' }).click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+};
